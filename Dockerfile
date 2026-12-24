@@ -7,6 +7,6 @@ RUN mkdir /usr/src/app
 WORKDIR /usr/src/app
 
 COPY environment.yml requirements.txt ./
-RUN conda env create -f environment.yml
+RUN mamba env create -f environment.yml
 COPY . .
 
