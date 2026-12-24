@@ -29,33 +29,12 @@ jobs:
     if: github.ref == 'refs/heads/master'
 
     steps:
-      - name: Update server-side repository
-        uses: appleboy/ssh-action@master
+      # With a restricted key, the server runs this script whatever is written here.
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.KEY }}
           port: ${{ secrets.PORT }}
-          script: |
-            cd ${{ secrets.DIRECTORY }}
-            git pull
-      - name: Build Docker images
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.KEY }}
-          port: ${{ secrets.PORT }}
-          script: |
-            cd ${{ secrets.DIRECTORY }}
-            docker-compose build cysectool
-      - name: Ensure the containers are started
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.KEY }}
-          port: ${{ secrets.PORT }}
-          script: |
-            cd ${{ secrets.DIRECTORY }}
-            docker-compose up -d cysectool
+          script: ~/przemub2/scripts/ci-deploy.sh cysectool
